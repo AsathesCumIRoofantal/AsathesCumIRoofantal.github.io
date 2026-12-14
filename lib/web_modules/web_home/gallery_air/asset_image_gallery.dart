@@ -74,6 +74,8 @@ class _AssetImageGalleryState extends State<AssetImageGallery> {
     }
 
     return GridView.builder(
+      physics: NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
       padding: const EdgeInsets.all(8),
       itemCount: images.length,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
