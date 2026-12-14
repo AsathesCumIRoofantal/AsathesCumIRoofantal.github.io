@@ -2,6 +2,7 @@
 // Landing page — hero + grid of section cards, each linking to a dedicated page.
 // ENHANCED: Advanced animations, slivers, parallax effects
 
+import 'package:air_app/web_modules/web_home/gallery_air/asset_image_gallery.dart';
 import 'package:air_app/web_modules/web_home/zoom_agora/pre_meeting/home_view.dart';
 import 'package:air_app/web_modules/web_home/zoom_agora/zoom_routes.dart';
 import 'package:flutter/material.dart';
@@ -35,6 +36,12 @@ class WebHomeView extends GetView<WebHomeController> {
               expandedHeight: WBreak.isMobile(context) ? 330 : 450,
               pinned: false,
               flexibleSpace: FlexibleSpaceBar(background: _AnimatedHero()),
+            ),
+            SliverToBoxAdapter(
+              child: const AssetImageGallery(
+                assetFolder: 'assets/images/',
+                crossAxisCount: 3,
+              ),
             ),
 
             // ── REAL-TIME CHAT ──
