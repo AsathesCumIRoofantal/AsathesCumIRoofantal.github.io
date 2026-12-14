@@ -24,6 +24,19 @@ class _AssetImageGalleryState extends State<AssetImageGallery> {
     super.initState();
     loadImages();
   }
+  //GOOD123
+
+  DateTime? _dateFromPath(String path) {
+    final name = path.split('/').last;
+
+    // Matches 2024-05-12, 2024_05_12, or 20240512
+    final match = RegExp(r'(\d{4})[-_]?(\d{2})[-_]?(\d{2})').firstMatch(name);
+    if (match == null) return null;
+
+    return DateTime.tryParse(
+      '${match.group(1)}-${match.group(2)}-${match.group(3)}',
+    );
+  }
 
   Future<void> loadImages() async {
     final AssetManifest manifest = await AssetManifest.loadFromAssetBundle(
@@ -39,12 +52,23 @@ class _AssetImageGalleryState extends State<AssetImageGallery> {
       '.bmp',
     ];
 
-    final files = manifest.listAssets().where((path) {
-      final lower = path.toLowerCase();
+    final files =
+        manifest.listAssets().where((path) {
+          final lower = path.toLowerCase();
 
-      return lower.startsWith(widget.assetFolder) &&
-          extensions.any((ext) => lower.endsWith(ext));
-    }).toList()..sort();
+          return lower.startsWith(widget.assetFolder) &&
+              extensions.any((ext) => lower.endsWith(ext));
+        }).toList()..sort((a, b) {
+          final da = _dateFromPath(a);
+          final db = _dateFromPath(b);
+
+          if (da == null && db == null) return a.compareTo(b); // fallback: name
+          if (da == null) return 1; // undated files go last
+          if (db == null) return -1;
+
+          final cmp = da.compareTo(db); // ascending (oldest first)
+          return cmp != 0 ? cmp : a.compareTo(b); // tie-break by name
+        });
 
     if (!mounted) return;
 
